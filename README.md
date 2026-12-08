@@ -109,8 +109,8 @@ This project is an entry in the **8th PCB Design Contest by PCBWay**.
 
 ## Author
 
-Made by Oladotun, Lagos State University (LASU).
+Made by Yusuf Atolagbe
 
 ## License
-
+MIT Licence
 <!-- Add your license of choice here, e.g. MIT for software, CERN-OHL or CC BY-SA for hardware -->
