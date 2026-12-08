@@ -1,9 +1,14 @@
 # SENSI: Single Environmental Sensing Instrument
 
+<p align="center">
+  <a href="docs/sensi_3d_image.jpg">
+    <img src="docs/sensi_3d_image.jpg" alt="3D render of the SENSI board" width="600">
+  </a>
+</p>
+
 A small, hobbyist-friendly I²C breakout board that puts temperature, humidity, pressure, altitude, light and gas sensing on one tiny PCB. Designed in KiCad for the **8th PCB Design Contest by PCBWay**.
 
-<!-- Add a photo or render of the board here -->
-<!-- ![SENSI board](images/sensi-board.png) -->
+**Quick links:** [3D render](docs/sensi_3d_image.jpg) · [PCB layout](docs/sensi_pcb.png) · [Schematic (PDF)](docs/sensi_schematic.pdf) · [KiCad schematic](hardware/SENSI.kicad_sch) · [KiCad PCB](hardware/SENSI.kicad_pcb) · [3D model (STEP)](hardware/SENSI.step)
 
 ## Overview
 
@@ -53,6 +58,44 @@ A BAT54 Schottky diode ORs the two sources on the 3.3V bus, so current from an e
 | Storage temperature | -40 to 85°C |
 | Interface | I²C (SCL, SDA) plus INT |
 
+## Design Files
+
+Both the schematic and the PCB layout were created in **KiCad**.
+
+### PCB layout
+
+Click the image to view it full size.
+
+<p align="center">
+  <a href="docs/sensi_pcb.png">
+    <img src="docs/sensi_pcb.png" alt="SENSI PCB layout" width="600">
+  </a>
+</p>
+
+### Schematic
+
+[View the schematic (PDF)](docs/sensi_schematic.pdf)
+
+### 3D render
+
+Click the image to view it full size.
+
+<p align="center">
+  <a href="docs/sensi_3d_image.jpg">
+    <img src="docs/sensi_3d_image.jpg" alt="3D render of the SENSI board" width="600">
+  </a>
+</p>
+
+### Source files
+
+| File | Description |
+|------|-------------|
+| [`hardware/SENSI.kicad_sch`](hardware/SENSI.kicad_sch) | KiCad schematic |
+| [`hardware/SENSI.kicad_pcb`](hardware/SENSI.kicad_pcb) | KiCad PCB layout |
+| [`hardware/SENSI.step`](hardware/SENSI.step) | 3D model (STEP) for mechanical CAD |
+
+To edit the design, download the `hardware/` folder and open `SENSI.kicad_pcb` or `SENSI.kicad_sch` in KiCad.
+
 ## Bill of Materials
 
 ### Main components
@@ -80,28 +123,29 @@ A BAT54 Schottky diode ORs the two sources on the 3.3V bus, so current from an e
 
 All passives are available from Digi-Key.
 
-## Repository contents
+## Repository Contents
 
 ```
 SENSI/
-├── hardware/        # KiCad project: schematic and PCB layout
-├── docs/            # Schematic PDF, board renders
+├── docs/
+│   ├── sensi_3d_image.jpg     # 3D render of the board
+│   ├── sensi_pcb.png          # PCB layout image
+│   └── sensi_schematic.pdf    # Schematic
+├── hardware/
+│   ├── SENSI.kicad_pcb        # KiCad PCB layout
+│   ├── SENSI.kicad_sch        # KiCad schematic
+│   └── SENSI.step             # 3D model
+├── LICENSE
 └── README.md
 ```
 
-<!-- Adjust the tree above to match your actual folders -->
-
-## Getting started
+## Getting Started
 
 1. Connect **GND** to your microcontroller's ground.
 2. Power the board using either pin 1 (5-13V) or pin 2 (3-3.3V).
 3. Connect **SDA** and **SCL** to your microcontroller's I²C pins. The 4.7kΩ pull-ups are already on the board.
 4. Optionally connect **INT** to a GPIO if you want to use the interrupt output.
 5. Read the sensors with your favourite I²C libraries (for example, the Bosch BME68x driver and a TSL2591 library).
-
-## Design files
-
-Both the schematic and the PCB layout were created in **KiCad**. Open the project file in the `hardware/` folder to view or modify them.
 
 ## Contest
 
@@ -112,5 +156,5 @@ This project is an entry in the **8th PCB Design Contest by PCBWay**.
 Made by Yusuf Atolagbe
 
 ## License
-MIT Licence
-<!-- Add your license of choice here, e.g. MIT for software, CERN-OHL or CC BY-SA for hardware -->
+
+This project is released under the [MIT License](LICENSE).
